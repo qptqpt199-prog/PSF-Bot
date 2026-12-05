@@ -1,0 +1,56 @@
+# Bộ bảo vệ Wiki Chan (tách từ PSF-Bot)
+
+Thư mục này chứa **bản đã gộp sẵn** để đưa vào repo `wiki-chan`. Nó chỉ gồm các file mới + 3 file đã sửa, giữ nguyên cấu trúc `src/` của Wiki Chan.
+
+## Cách đưa vào `wiki-chan`
+
+1. Mở thư mục gốc của repo `wiki-chan` (nơi đang có `src/`, `public/`, `package.json`).
+2. **Copy toàn bộ thư mục `src` trong thư mục này** vào thư mục gốc của `wiki-chan`, chọn **Merge/Replace** khi được hỏi.
+   - Trên Windows: copy `src` → dán vào `wiki-chan\` → chọn "Replace the files in the destination".
+   - Trên macOS/Linux: `cp -R src /đường-dẫn/wiki-chan/`
+3. Không cần cài thêm package, không cần sửa `package.json`.
+
+## File mới và file bị ghi đè
+
+### Thư mục mới (chỉ việc thêm vào)
+
+| Trong thư mục này | Đặt vào `wiki-chan` |
+|---|---|
+| `src/protection/` | `wiki-chan/src/protection/` — engine AutoMod, Anti Raid/Nuke/Alt, Captcha, cấu hình RAM |
+| `src/commands/protection/` | `wiki-chan/src/commands/protection/` — `/setup`, `/automod`, `/protection`, `/whitelist`, moderation |
+| `src/events/protection/` | `wiki-chan/src/events/protection/` — message, member join/leave, audit log |
+
+### 3 file đã sửa (sẽ ghi đè file cũ)
+
+| File | Thay đổi |
+|---|---|
+| `src/index.js` | Thêm intents + partials cho bảo vệ, loader events hỗ trợ thư mục con |
+| `src/commands/index.js` | Loader commands hỗ trợ thư mục con |
+| `src/events/interactionCreate.js` | Thêm xử lý nút/modal Captcha, vẫn giữ toàn bộ handler game cũ |
+
+> Nếu `wiki-chan` đã thay đổi 3 file này sau thời điểm tách, hãy so sánh và gộp thủ công thay vì ghi đè.
+
+## Sau khi copy
+
+1. Vào **Discord Developer Portal → Bot → Privileged Gateway Intents**, bật:
+   - `SERVER MEMBERS INTENT`
+   - `MESSAGE CONTENT INTENT`
+2. Cấp cho bot các quyền: Manage Messages, Moderate Members, Ban Members, Kick Members, Manage Roles, Manage Channels, View Audit Log.
+3. Chạy bot: `npm start`.
+4. Trong server, dùng `/setup` để bật từng lớp bảo vệ, ví dụ:
+
+```text
+/setup logchannel channel:#log
+/setup modrole role:@Moderator
+/setup automod feature:Anti Ad enabled:true
+/setup raid enabled:true maxjoins:5 window:10
+/setup antinuke enabled:true limit:3 window:10
+/setup captcha enabled:true unverified:@ChuaVerify verified:@DaVerify channel:#verify timeout:60
+/protection status
+```
+
+## Ghi chú
+
+- Game/kinh tế của Wiki Chan vẫn dùng MongoDB như cũ.
+- Riêng cấu hình bảo vệ **không dùng MongoDB**, chỉ lưu RAM — restart bot là reset.
+- Tổng sau khi gộp: 41 slash commands, 10 events.
