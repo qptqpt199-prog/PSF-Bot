@@ -2,7 +2,21 @@
 
 Thư mục này chứa **bản đã gộp sẵn** để đưa vào repo `wiki-chan`. Nó chỉ gồm các file mới + 3 file đã sửa, giữ nguyên cấu trúc `src/` của Wiki Chan.
 
-## Cách đưa vào `wiki-chan`
+## Cách nhanh nhất: không cần tải/copy thư mục
+
+Nếu GitHub không cho tải thư mục lên, dùng file `install-protection.yml` đi kèm:
+
+1. Trong repo `wiki-chan`, bấm **Add file → Create new file**.
+2. Đặt tên file: `.github/workflows/install-protection.yml`.
+3. Dán toàn bộ nội dung file `install-protection.yml` ở đây vào.
+4. Bấm **Commit changes**.
+5. Vào tab **Actions** → **Cai bo bao ve tu PSF-Bot** → **Run workflow**.
+
+GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit. Xong thì làm theo mục **Sau khi copy** bên dưới.
+
+---
+
+## Cách đưa vào `wiki-chan` (thủ công)
 
 1. Mở thư mục gốc của repo `wiki-chan` (nơi đang có `src/`, `public/`, `package.json`).
 2. **Copy toàn bộ thư mục `src` trong thư mục này** vào thư mục gốc của `wiki-chan`, chọn **Merge/Replace** khi được hỏi.
