@@ -9,12 +9,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: cai-bo-bao-ve-tu-psf
+  cancel-in-progress: false
+
 jobs:
   install:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout wiki-chan
+      - name: Checkout wiki-chan (luôn lấy main mới nhất)
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Tai bo bao ve tu PSF-Bot va gop vao src
         run: |
