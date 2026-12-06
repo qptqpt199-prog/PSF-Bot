@@ -12,7 +12,7 @@ Nếu GitHub không cho tải thư mục lên, dùng file `install-protection.ym
 4. Bấm **Commit changes**.
 5. Vào tab **Actions** → **Cai bo bao ve tu PSF-Bot** → **Run workflow**.
 
-GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit. Sau lần chạy đầu, workflow tự cập nhật và **tự đồng bộ mỗi 15 phút**: khi nào PSF-Bot có thay đổi, wiki-chan sẽ tự nhận. Xong thì làm theo mục **Sau khi copy** bên dưới.
+GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit. Sau lần chạy đầu, workflow tự cập nhật và **tự đồng bộ mỗi 5 phút**: khi nào PSF-Bot có thay đổi, wiki-chan sẽ tự nhận. Xong thì làm theo mục **Sau khi copy** bên dưới.
 
 ---
 
