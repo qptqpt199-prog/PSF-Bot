@@ -25,9 +25,9 @@ module.exports = {
       console.error(`[Command] ${interaction.commandName} error:`, err);
       try {
         if (interaction.replied || interaction.deferred) {
-          await interaction.followUp({ content: '❌ Đã xảy ra lỗi khi chạy lệnh này.', ephemeral: true });
+          await interaction.followUp({ content: '❌ Đã xảy ra lỗi khi chạy lệnh này.', flags: 64 });
         } else {
-          await interaction.reply({ content: '❌ Đã xảy ra lỗi khi chạy lệnh này.', ephemeral: true });
+          await interaction.reply({ content: '❌ Đã xảy ra lỗi khi chạy lệnh này.', flags: 64 });
         }
       } catch {}
     }

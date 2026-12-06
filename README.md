@@ -37,10 +37,10 @@ Các tính năng dùng data (cần database / API bên ngoài) đều **bỏ h�
 Member mới phải bấm nút Verify → giải toán captcha → mới được cấp role vào server. Quá hạn / sai 3 lần → kick.
 
 ### 🔨 Moderation
-`/ban` `/tempban` `/softban` `/unban` `/kick` `/timeout` `/untimeout` `/warn` `/warnings` `/clearwarn` `/purge` `/slowmode` `/lock` `/unlock` `/lockdown` `/unlockall`
+Dùng chức năng mặc định của Discord (chuột phải user → Ban/Kick/Timeout) hoặc AutoMod của server; bot không đăng ký lệnh moderation riêng.
 
 ### 📜 Logging (không lưu database)
-Log vào kênh đã cấu hình: AutoMod, ban/kick/timeout/warn, join/leave, raid, nuke, captcha, audit log.
+Log vào kênh đã cấu hình: AutoMod, join/leave, raid, nuke, captcha, audit log.
 
 ### ⚙️ Cấu hình
 `/setup` (automod, logchannel, modrole, captcha, raid, antinuke, antialt, joinleave, status) • `/automod` (toggle, status, words, protecteduser) • `/protection status` • `/whitelist` (miễn AutoMod cho kênh/user)
@@ -112,7 +112,6 @@ src/
     captcha.js           # Captcha / Verification
   commands/
     setup.js automod.js protection.js whitelist.js
-    moderation/          # ban, kick, timeout, warn, purge, slowmode, lock, lockdown...
     utility/             # ping, help, invite
   events/                # messageCreate, messageUpdate, messageDelete, memberAdd/Remove, interactionCreate, auditLog, ready
   utils/                 # embeds, permissions, logger, time

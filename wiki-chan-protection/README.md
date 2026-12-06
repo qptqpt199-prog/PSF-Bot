@@ -31,8 +31,8 @@ GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit
 | Trong thư mục này | Đặt vào `wiki-chan` |
 |---|---|
 | `src/protection/` | `wiki-chan/src/protection/` — engine AutoMod, Anti Raid/Nuke/Alt, Captcha, lưu cấu hình MongoDB |
-| `src/models/ProtectionConfig.js` | `wiki-chan/src/models/ProtectionConfig.js` — model lưu cấu hình bảo vệ + warns |
-| `src/commands/protection/` | `wiki-chan/src/commands/protection/` — `/setup`, `/automod`, `/protection`, `/whitelist`, moderation |
+| `src/models/ProtectionConfig.js` | `wiki-chan/src/models/ProtectionConfig.js` — model lưu cấu hình bảo vệ |
+| `src/commands/protection/` | `wiki-chan/src/commands/protection/` — `/setup`, `/automod`, `/protection`, `/whitelist` |
 | `src/events/protection/` | `wiki-chan/src/events/protection/` — message, member join/leave, audit log |
 
 ### 3 file đã sửa (sẽ ghi đè file cũ)
@@ -67,5 +67,5 @@ GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit
 ## Ghi chú
 
 - Game/kinh tế và cấu hình bảo vệ cùng dùng MongoDB của Wiki Chan.
-- Cấu hình bảo vệ chỉ lưu **phần khác mặc định** và gộp nhiều thay đổi thành 1 lần ghi; warns lưu dạng mảng gọn. Tracker/captcha pending vẫn là dữ liệu tạm trong RAM.
-- Tổng sau khi gộp: 41 slash commands, 11 events.
+- Cấu hình bảo vệ chỉ lưu **phần khác mặc định** và gộp nhiều thay đổi thành 1 lần ghi; Tracker/captcha pending vẫn là dữ liệu tạm trong RAM.
+- Tổng sau khi gộp: 25 slash commands, 11 events. Moderation dùng chức năng mặc định của Discord.
