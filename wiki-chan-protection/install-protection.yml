@@ -1,8 +1,10 @@
 name: Cai bo bao ve tu PSF-Bot
 
-# Chạy thủ công: Actions -> Cai bo bao ve tu PSF-Bot -> Run workflow
+# Chạy thủ công hoặc tự đồng bộ mỗi 5 phút.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
 
 permissions:
   contents: write
