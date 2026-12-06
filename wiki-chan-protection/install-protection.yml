@@ -27,6 +27,10 @@ jobs:
             exit 1
           fi
           cp -R "$SRC_DIR/wiki-chan-protection/src/." ./src/
+          if [ -f "$SRC_DIR/wiki-chan-protection/install-protection.yml" ]; then
+            mkdir -p .github/workflows
+            cp "$SRC_DIR/wiki-chan-protection/install-protection.yml" .github/workflows/install-protection.yml
+          fi
           echo "Da copy bo bao ve vao src/"
 
       - name: Commit va push

@@ -12,7 +12,7 @@ Nếu GitHub không cho tải thư mục lên, dùng file `install-protection.ym
 4. Bấm **Commit changes**.
 5. Vào tab **Actions** → **Cai bo bao ve tu PSF-Bot** → **Run workflow**.
 
-GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit. Xong thì làm theo mục **Sau khi copy** bên dưới.
+GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit. Sau lần chạy đầu, workflow tự cập nhật và **tự đồng bộ mỗi 15 phút**: khi nào PSF-Bot có thay đổi, wiki-chan sẽ tự nhận. Xong thì làm theo mục **Sau khi copy** bên dưới.
 
 ---
 
@@ -30,7 +30,8 @@ GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit
 
 | Trong thư mục này | Đặt vào `wiki-chan` |
 |---|---|
-| `src/protection/` | `wiki-chan/src/protection/` — engine AutoMod, Anti Raid/Nuke/Alt, Captcha, cấu hình RAM |
+| `src/protection/` | `wiki-chan/src/protection/` — engine AutoMod, Anti Raid/Nuke/Alt, Captcha, lưu cấu hình MongoDB |
+| `src/models/ProtectionConfig.js` | `wiki-chan/src/models/ProtectionConfig.js` — model lưu cấu hình bảo vệ + warns |
 | `src/commands/protection/` | `wiki-chan/src/commands/protection/` — `/setup`, `/automod`, `/protection`, `/whitelist`, moderation |
 | `src/events/protection/` | `wiki-chan/src/events/protection/` — message, member join/leave, audit log |
 
@@ -49,7 +50,7 @@ GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit
 1. Vào **Discord Developer Portal → Bot → Privileged Gateway Intents**, bật:
    - `SERVER MEMBERS INTENT`
    - `MESSAGE CONTENT INTENT`
-2. Cấp cho bot các quyền: Manage Messages, Moderate Members, Ban Members, Kick Members, Manage Roles, Manage Channels, View Audit Log.
+2. Cấp quyền cho bot bằng link mời **Administrator** (gồm mọi quyền AutoMod): dùng `/invite` hoặc mở lại link mời bot. Discord không cho bot tự nâng quyền sau khi đã vào server.
 3. Chạy bot: `npm start`.
 4. Trong server, dùng `/setup` để bật từng lớp bảo vệ, ví dụ:
 
@@ -65,6 +66,6 @@ GitHub sẽ tự tải bộ bảo vệ từ PSF-Bot, copy vào `src/` và commit
 
 ## Ghi chú
 
-- Game/kinh tế của Wiki Chan vẫn dùng MongoDB như cũ.
-- Riêng cấu hình bảo vệ **không dùng MongoDB**, chỉ lưu RAM — restart bot là reset.
-- Tổng sau khi gộp: 41 slash commands, 10 events.
+- Game/kinh tế và cấu hình bảo vệ cùng dùng MongoDB của Wiki Chan.
+- Cấu hình bảo vệ chỉ lưu **phần khác mặc định** và gộp nhiều thay đổi thành 1 lần ghi; warns lưu dạng mảng gọn. Tracker/captcha pending vẫn là dữ liệu tạm trong RAM.
+- Tổng sau khi gộp: 41 slash commands, 11 events.
